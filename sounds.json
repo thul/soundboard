@@ -1,18 +1,42 @@
 {
   "peasant": [
-    "PeasantAngry1.wav", "PeasantAngry2.wav", "PeasantAngry3.wav", "PeasantAngry4.wav", "PeasantAngry5.wav",
+    "PeasantAngry1.wav",
+    "PeasantAngry2.wav",
+    "PeasantAngry3.wav",
+    "PeasantAngry4.wav",
+    "PeasantAngry5.wav",
     "PeasantReady1.wav",
-    "PeasantWhat1.wav", "PeasantWhat2.wav", "PeasantWhat3.wav", "PeasantWhat4.wav",
-    "PeasantYes1.wav", "PeasantYes2.wav", "PeasantYes3.wav", "PeasantYes4.wav",
-    "PeasantYesAttack1.wav", "PeasantYesAttack2.wav", "PeasantYesAttack3.wav", "PeasantYesAttack4.wav"
+    "PeasantWhat1.wav",
+    "PeasantWhat2.wav",
+    "PeasantWhat3.wav",
+    "PeasantWhat4.wav",
+    "PeasantYes1.wav",
+    "PeasantYes2.wav",
+    "PeasantYes3.wav",
+    "PeasantYes4.wav",
+    "PeasantYesAttack1.wav",
+    "PeasantYesAttack2.wav",
+    "PeasantYesAttack3.wav",
+    "PeasantYesAttack4.wav"
   ],
   "peon": [
-    "PeonAngry1.wav", "PeonAngry2.wav", "PeonAngry3.wav", "PeonAngry4.wav",
+    "PeonAngry1.wav",
+    "PeonAngry2.wav",
+    "PeonAngry3.wav",
+    "PeonAngry4.wav",
     "PeonDeath.wav",
     "PeonReady1.wav",
     "PeonWarcry1.wav",
-    "PeonWhat1.wav", "PeonWhat2.wav", "PeonWhat3.wav", "PeonWhat4.wav",
-    "PeonYes1.wav", "PeonYes2.wav", "PeonYes3.wav", "PeonYes4.wav",
-    "PeonYesAttack1.wav", "PeonYesAttack2.wav", "PeonYesAttack3.wav"
+    "PeonWhat1.wav",
+    "PeonWhat2.wav",
+    "PeonWhat3.wav",
+    "PeonWhat4.wav",
+    "PeonYes1.wav",
+    "PeonYes2.wav",
+    "PeonYes3.wav",
+    "PeonYes4.wav",
+    "PeonYesAttack1.wav",
+    "PeonYesAttack2.wav",
+    "PeonYesAttack3.wav"
   ]
 }
