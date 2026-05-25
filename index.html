@@ -173,7 +173,15 @@
           btn.classList.remove('playing');
           activeBtn = null;
         }
-      });
+      }, { once: true });
+
+      audio.addEventListener('error', () => {
+        if (currentAudio === audio) {
+          currentAudio = null;
+          btn.classList.remove('playing');
+          activeBtn = null;
+        }
+      }, { once: true });
     }
 
     function renderTabs() {
@@ -183,6 +191,15 @@
         btn.className = 'tab' + (dir === activeDir ? ' active' : '');
         btn.textContent = dir;
         btn.addEventListener('click', () => {
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentAudio = null;
+          }
+          if (activeBtn) {
+            activeBtn.classList.remove('playing');
+            activeBtn = null;
+          }
           activeDir = dir;
           renderTabs();
           renderGrid();
