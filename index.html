@@ -131,6 +131,94 @@
   <main id="grid"></main>
   <p id="error" hidden></p>
   <script>
+    const tabsEl = document.getElementById('tabs');
+    const gridEl = document.getElementById('grid');
+    const errorEl = document.getElementById('error');
+
+    let manifest = {};
+    let activeDir = null;
+    let currentAudio = null;
+    let activeBtn = null;
+
+    function friendlyName(filename) {
+      return filename
+        .replace(/\.[^.]+$/, '')
+        .replace(/([A-Z])/g, ' $1')
+        .replace(/(\d+)/g, ' $1')
+        .trim()
+        .replace(/\s+/g, ' ');
+    }
+
+    function playSound(btn) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      if (activeBtn) {
+        activeBtn.classList.remove('playing');
+        activeBtn = null;
+      }
+
+      const audio = new Audio(btn.dataset.src);
+      currentAudio = audio;
+      activeBtn = btn;
+      btn.classList.add('playing');
+
+      audio.play().catch(err => console.warn('Playback error:', err));
+
+      audio.addEventListener('ended', () => {
+        if (currentAudio === audio) {
+          currentAudio = null;
+          btn.classList.remove('playing');
+          activeBtn = null;
+        }
+      });
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = '';
+      Object.keys(manifest).forEach(dir => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (dir === activeDir ? ' active' : '');
+        btn.textContent = dir;
+        btn.addEventListener('click', () => {
+          activeDir = dir;
+          renderTabs();
+          renderGrid();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      gridEl.innerHTML = '';
+      if (!activeDir) return;
+      manifest[activeDir].forEach(filename => {
+        const btn = document.createElement('button');
+        btn.className = 'sound-btn';
+        btn.textContent = friendlyName(filename);
+        btn.dataset.src = activeDir + '/' + filename;
+        btn.addEventListener('click', () => playSound(btn));
+        gridEl.appendChild(btn);
+      });
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch('sounds.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        manifest = await res.json();
+        activeDir = Object.keys(manifest)[0] ?? null;
+        renderTabs();
+        renderGrid();
+      } catch (err) {
+        errorEl.hidden = false;
+        errorEl.textContent = 'Failed to load sounds.json: ' + err.message;
+      }
+    }
+
+    boot();
   </script>
 </body>
 </html>
