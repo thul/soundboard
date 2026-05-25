@@ -17,6 +17,7 @@
       --text-dim: #8a7a5a;
       --btn-active-bg: #5a3a10;
       --btn-active-border: #e8c86b;
+      --error: #c04040;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -105,9 +106,21 @@
       color: var(--gold-bright);
     }
 
+    .tab:focus-visible,
+    .sound-btn:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     #error {
       text-align: center;
-      color: #c04040;
+      color: var(--error);
       margin-top: 40px;
     }
   </style>
